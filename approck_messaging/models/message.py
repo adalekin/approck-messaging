@@ -18,6 +18,7 @@ class MessageMedia(BaseModel):
     id: str
     name: str
     url: HttpUrl
+    type: str
     status: str
 
 
