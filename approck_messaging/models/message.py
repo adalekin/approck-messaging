@@ -14,12 +14,19 @@ class MessageButton(BaseModel):
     url: HttpUrl
 
 
+class MessageMedia(BaseModel):
+    id: str
+    name: str
+    url: HttpUrl
+    status: str
+
+
 class Message(BaseModel):
     type: MessageType
 
     # Generic
     caption: Optional[str] = None
-    media: Optional[List[HttpUrl]] = None
+    media: Optional[List[MessageMedia]] = None
     buttons: Optional[List[MessageButton]] = None
 
     # Video Note
