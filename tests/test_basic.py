@@ -2,7 +2,7 @@ import pytest
 from faststream import Context
 from faststream.redis import TestRedisBroker, RedisBroker
 
-from approck_messaging.models.message import TransportMessage, MessageType, TransportMessageRecipient
+from approck_messaging.models.message import TransportMessage, MessageType, TransportMessageRecipient, MessageMedia
 from approck_messaging.publisher import Publisher
 from approck_messaging.subscriber import Subscriber
 
@@ -20,19 +20,12 @@ async def handle(message: TransportMessage, my_var: int = Context()):
 async def test_basic_publish():
     test_message = TransportMessage(
         type=MessageType.VIDEO_NOTE,
-        video_note="https://example.com",
+        video_note=MessageMedia(id="123", name="1.mp4", url="https://example.com", type="video/mp4", status="uploaded"),
         recipient=TransportMessageRecipient(telegram_id=123),
     )
 
     async with TestRedisBroker(broker) as br:
         publisher = Publisher(broker=br, stream="test-stream")
-
-        await publisher.send_message(
-            TransportMessage(
-                type=MessageType.VIDEO_NOTE,
-                video_note="https://example.com",
-                recipient=TransportMessageRecipient(telegram_id=123),
-            )
-        )
+        await publisher.send_message(test_message)
 
         handle.mock.assert_called_once_with(test_message.model_dump(mode="json"))

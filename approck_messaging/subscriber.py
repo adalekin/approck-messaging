@@ -15,7 +15,7 @@ class Subscriber:
 
     @classmethod
     def from_uri(cls, redis_uri: str, **kwargs) -> "Subscriber":
-        return cls(broker=RedisBroker(redis_uri))
+        return cls(broker=RedisBroker(redis_uri), **kwargs)
 
     def message(
         self, stream: str

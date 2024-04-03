@@ -31,7 +31,7 @@ class Message(BaseModel):
     buttons: Optional[List[MessageButton]] = None
 
     # Video Note
-    video_note: Optional[HttpUrl] = None
+    video_note: Optional[MessageMedia] = None
 
 
 class TransportMessageRecipient(BaseModel):
