@@ -1,9 +1,6 @@
-from typing import Callable, Any
-
 from faststream import context
-from faststream.broker.types import P_HandlerParams, T_HandlerReturn
-from faststream.broker.wrapper import HandlerCallWrapper
 from faststream.redis import RedisBroker
+from faststream.redis.subscriber.asyncapi import AsyncAPISubscriber
 
 
 class Subscriber:
@@ -17,10 +14,5 @@ class Subscriber:
     def from_uri(cls, redis_uri: str, **kwargs) -> "Subscriber":
         return cls(broker=RedisBroker(redis_uri), **kwargs)
 
-    def message(
-        self, stream: str
-    ) -> Callable[
-        [Callable[P_HandlerParams, T_HandlerReturn]],
-        HandlerCallWrapper[Any, P_HandlerParams, T_HandlerReturn],
-    ]:
+    def message(self, stream: str) -> AsyncAPISubscriber:
         return self.broker.subscriber(stream=stream)
