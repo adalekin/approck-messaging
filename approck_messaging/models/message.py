@@ -1,5 +1,5 @@
 import enum
-from typing import Optional, List
+from typing import Optional, List, Dict, Any
 
 from pydantic import BaseModel, HttpUrl
 
@@ -40,3 +40,4 @@ class TransportMessageRecipient(BaseModel):
 
 class TransportMessage(Message):
     recipient: TransportMessageRecipient
+    extra: Optional[Dict[str, Any]] = None
