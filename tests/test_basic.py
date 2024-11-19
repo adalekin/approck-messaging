@@ -1,8 +1,8 @@
 import pytest
 from faststream import Context
-from faststream.redis import TestRedisBroker, RedisBroker
+from faststream.redis import RedisBroker, StreamSub, TestRedisBroker
 
-from approck_messaging.models.message import TransportMessage, MessageType, TransportMessageRecipient, MessageMedia
+from approck_messaging.models.message import MessageMedia, MessageType, TransportMessage, TransportMessageRecipient
 from approck_messaging.publisher import Publisher
 from approck_messaging.subscriber import Subscriber
 
@@ -11,7 +11,7 @@ broker = RedisBroker("redis://localhost:6379")
 subscriber = Subscriber(broker=broker, my_var=666)
 
 
-@subscriber.message("test-stream")
+@subscriber.message(StreamSub("test-stream", group="test-group", consumer="1"))
 async def handle(message: TransportMessage, my_var: int = Context()):
     assert my_var == 666
 
