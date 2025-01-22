@@ -11,7 +11,8 @@ class MessageType(str, enum.Enum):
 
 class MessageButton(BaseModel):
     label: str
-    url: HttpUrl
+    url: Optional[HttpUrl] = None
+    callback_data: Optional[str] = None
 
 
 class MessageMedia(BaseModel):
