@@ -1,3 +1,4 @@
+import datetime
 import enum
 from typing import Optional, List, Dict, Any
 
@@ -42,3 +43,5 @@ class TransportMessageRecipient(BaseModel):
 class TransportMessage(Message):
     recipient: TransportMessageRecipient
     extra: Optional[Dict[str, Any]] = None
+
+    valid_until: Optional[datetime.datetime] = None
