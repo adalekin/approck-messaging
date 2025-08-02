@@ -14,6 +14,7 @@ class MessageButton(BaseModel):
     label: str
     url: Optional[HttpUrl] = None
     callback_data: Optional[str] = None
+    web_app: Optional[str] = None
 
 
 class MessageMedia(BaseModel):
