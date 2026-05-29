@@ -1,25 +1,67 @@
-[tool.poetry]
+[project]
 name = "approck-messaging"
-version = "0.1.9"
-description = ""
-authors = ["Aleksey Dalekin <ald@approck.pro>"]
+version = "0.1.10"
+description = "Pydantic message models and optional FastStream/Redis transport for Approck Telegram delivery."
 readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Aleksey Dalekin", email = "adalekin@gmail.com" }]
+requires-python = ">=3.10"
+keywords = ["messaging", "pydantic", "faststream", "redis", "telegram"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+dependencies = [
+    "pydantic[email]>=2.4.1",
+]
 
-[tool.poetry.dependencies]
-faststream = { extras = ["redis"], version = "^0.5.9", optional = true }
-pydantic = { extras = ["email", "dotenv"], version = "^2.7.1" }
-python = "^3.10"
+[project.optional-dependencies]
+transport = ["faststream[redis]>=0.5.9,<0.6"]
 
-[tool.poetry.extras]
-transport = ["faststream"]
-
-[tool.poetry.dev-dependencies]
-mypy = "^1.1.1"
-pre-commit = "^3.1.0"
-pytest = "^8.1.1"
-pytest-asyncio = "^0.23.7"
-ruff = "^0.4.5"
+[project.urls]
+Homepage = "https://github.com/adalekin/approck-messaging"
+Repository = "https://github.com/adalekin/approck-messaging"
+Issues = "https://github.com/adalekin/approck-messaging/issues"
+Changelog = "https://github.com/adalekin/approck-messaging/releases"
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling>=1.24.0"]
+build-backend = "hatchling.build"
+
+[tool.uv]
+default-groups = ["dev"]
+
+[dependency-groups]
+dev = [
+    "mypy>=1.10.0",
+    "pre-commit>=3.7.1",
+    "pytest>=8.2.2",
+    "pytest-asyncio>=0.25.0",
+    "ruff>=0.4.7",
+]
+
+[tool.hatch.build.targets.sdist]
+include = ["/approck_messaging", "/README.md", "/LICENSE"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["approck_messaging"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = "approck_messaging.subscriber"
+disable_error_code = ["attr-defined"]
